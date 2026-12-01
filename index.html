@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MoveMate: Moving Cost Calculator Plugin for WordPress</title>
+  <meta name="description" content="MoveMate is a moving cost calculator plugin for WordPress with a step-by-step wizard, map distance, inventory and lead capture. Download free or get Pro.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0b0b0c">
+
+  <!-- When you attach a custom domain later, replace this URL (canonical and og:url) with it -->
+  <link rel="canonical" href="https://mehmoodbaig.github.io/movemate-plugin/">
+
+  <link rel="icon" href="https://ps.w.org/movemate-moving-calculator/assets/icon-256x256.png?rev=3583673">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MoveMate: Moving Cost Calculator Plugin for WordPress">
+  <meta property="og:description" content="Give every visitor an instant moving estimate and collect leads. Free and Pro versions available.">
+  <meta property="og:url" content="https://mehmoodbaig.github.io/movemate-plugin/">
+  <meta property="og:image" content="https://ps.w.org/movemate-moving-calculator/assets/banner-772x250.png?rev=3586534">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MoveMate Moving Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "WordPress 5.8 or higher",
+    "softwareVersion": "1.0.2",
+    "description": "Moving cost calculator plugin for WordPress with a step-by-step wizard, map distance calculation, inventory management and lead generation.",
+    "downloadUrl": "https://wordpress.org/plugins/movemate-moving-calculator/",
+    "author": {
+      "@type": "Person",
+      "name": "Mehmood Baig Mughal",
+      "jobTitle": "Front-end and full-stack developer",
+      "url": "https://profiles.wordpress.org/mehmoodbaig/",
+      "sameAs": [
+        "https://profiles.wordpress.org/mehmoodbaig/",
+        "https://www.fiverr.com/mehmoodbaig",
+        "https://www.upwork.com/freelancers/~018b47721e4bd5bd12",
+        "https://www.youtube.com/@CodeWithMehmood",
+        "https://pk.linkedin.com/in/mbmugal"
+      ]
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Is MoveMate really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The free version is available on WordPress.org at no cost. Pro adds custom inventory, vehicle selection, helper management, WooCommerce payments, advanced distance pricing and custom emails."}},
+      {"@type": "Question", "name": "Do I need coding skills?", "acceptedAnswer": {"@type": "Answer", "text": "No. Install the plugin, set your rates and add the shortcode [movemate_form] to a page."}},
+      {"@type": "Question", "name": "Does MoveMate need WooCommerce?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Since version 1.0.2 WooCommerce is required, and prices follow your WooCommerce currency settings."}},
+      {"@type": "Question", "name": "Will it work with my theme?", "acceptedAnswer": {"@type": "Answer", "text": "MoveMate is added with a shortcode, so you can place it on any page. Try the free demo or the free version first to see it with your theme."}},
+      {"@type": "Question", "name": "Can I upgrade from Free to Pro later?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can buy Pro from the Pro store or directly on WhatsApp whenever you are ready."}},
+      {"@type": "Question", "name": "How do I get support?", "acceptedAnswer": {"@type": "Answer", "text": "Free users can use the WordPress.org support forum. For Pro questions, message us on WhatsApp."}},
+      {"@type": "Question", "name": "What happens when my Pro license expires?", "acceptedAnswer": {"@type": "Answer", "text": "License and renewal terms are listed on the Pro product page. If you are unsure, ask us on WhatsApp before buying."}},
+      {"@type": "Question", "name": "Can I get a refund?", "acceptedAnswer": {"@type": "Answer", "text": "Refund terms are listed on the Pro product page. Message us on WhatsApp if you have questions before buying."}},
+      {"@type": "Question", "name": "Which external services does MoveMate use?", "acceptedAnswer": {"@type": "Answer", "text": "Address search uses the Photon API by Komoot, and route distance and maps use Leaflet Routing Machine with Mapbox."}}
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <!-- Icon sprite (brand icons: Simple Icons, CC0) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-fiverr" viewBox="0 0 24 24"><path d="M23.004 15.588a.995.995 0 1 0 .002-1.99.995.995 0 0 0-.002 1.99zm-.996-3.705h-.85c-.546 0-.84.41-.84 1.092v2.466h-1.61v-3.558h-.684c-.547 0-.84.41-.84 1.092v2.466h-1.61v-4.874h1.61v.74c.264-.574.626-.74 1.163-.74h1.972v.74c.264-.574.625-.74 1.162-.74h.527v1.316zm-6.786 1.501h-3.359c.088.546.43.858 1.006.858.43 0 .732-.175.83-.487l1.425.4c-.351.848-1.22 1.364-2.255 1.364-1.748 0-2.549-1.355-2.549-2.515 0-1.14.703-2.505 2.45-2.505 1.856 0 2.471 1.384 2.471 2.408 0 .224-.01.37-.02.477zm-1.562-.945c-.04-.42-.342-.81-.889-.81-.508 0-.81.225-.908.81h1.797zM7.508 15.44h1.416l1.767-4.874h-1.62l-.86 2.837-.878-2.837H5.72l1.787 4.874zm-6.6 0H2.51v-3.558h1.524v3.558h1.591v-4.874H2.51v-.302c0-.332.235-.536.606-.536h.918V8.412H2.85c-1.162 0-1.943.712-1.943 1.755v.4H0v1.316h.908v3.558z"/></symbol>
+    <symbol id="i-upwork" viewBox="0 0 24 24"><path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.548-1.405-.002-2.543-1.143-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
+    <symbol id="i-wordpress" viewBox="0 0 24 24"><path d="M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61.001.014zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087c.024.053.05.101.078.149-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709C3.694 19.96 1.212 16.271 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- TOP BAR: social links with icons -->
+  <div class="topbar">
+    <div class="container container--wide topbar__inner">
+      <p class="topbar__text">
+        Buy Pro directly on WhatsApp:
+        <a href="#" data-wa>Message Call +92 331 3499695</a> ·
+      </p>
+      <ul class="social" aria-label="Social links">
+        <li><a href="https://www.facebook.com/people/Code-With-Mehmood/61594910691431/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a></li>
+        <li><a href="https://pk.linkedin.com/in/mbmugal" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a></li>
+        <li><a href="https://www.youtube.com/@CodeWithMehmood" target="_blank"><i class="fa-brands fa-youtube"></i></a></li>
+        <li><a href="https://profiles.wordpress.org/mehmoodbaig/" target="_blank"><i class="fa-brands fa-wordpress"></i></a></li>
+        <li><a href="https://wa.me/923313499695?text=Hi%2C%20I%20want%20to%20buy%20MoveMate%20Pro." target="_blank"><i class="fa-brands fa-whatsapp"></i></a></li>
+        <li><a href="https://www.upwork.com/freelancers/~018b47721e4bd5bd12" target="_blank"><i class="fa-brands fa-upwork"></i></a></li>
+        <li><a href="https://www.fiverr.com/mehmoodbaig" target="_blank"><img src="images/fiverr-ite.svg" alt=""></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- NAVIGATION: menu items follow the sections of the content doc; two buttons on the right -->
+  <nav class="nav" aria-label="Main">
+    <div id="nav-overlay" class="nav__overlay"></div>
+    <div class="container container--wide nav__inner">
+      <a class="nav__brand" href="#home">
+        <img src="images/-logo.png" width="45" alt="">
+        <span>MoveMate</span>
+      </a>
+      <button id="nav-toggle" class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
+        <span class="nav__bars" aria-hidden="true"></span>
+      </button>
+      <div id="nav-panel" class="nav__panel">
+        <div class="nav__drawer-head">
+          <strong>Menu</strong>
+          <button id="nav-close" class="nav__close" type="button" aria-label="Close menu">&times;</button>
+        </div>
+        <ul class="nav__menu">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#solution">Problem &amp; Solution</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#screenshots">Screenshots</a></li>
+          <li><a href="#compare">Free vs Pro</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <div class="nav__cta">
+          <a class="btn btn--outline btn--sm" href="https://wordpress.org/plugins/movemate-moving-calculator/" target="_blank" rel="noopener noreferrer">Download Free</a>
+          <a class="btn btn--primary btn--sm" href="https://wa.me/923313499695?text=Hi%2C%20I%20want%20to%20buy%20MoveMate%20Pro." target="_blank" rel="noopener noreferrer">Get MoveMate Pro</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HEADER: image only (images/header-banner.jpeg). The WordPress.org banner is the fallback if the file is missing -->
+  <header id="home" class="site-header">
+    <img
+      src="images/header-banner.jpeg" 
+      alt="MoveMate Pro: the ultimate moving calculator for professional movers, with custom inventory, vehicle management, helpers and crew, advanced pricing, and payments and booking via WooCommerce">
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow">Moving cost calculator plugin for WordPress</p>
+          <h1 id="hero-title">Turn Website Visitors into Moving Leads, Instantly.</h1>
+          <p class="lead">
+            MoveMate is a moving cost calculator for WordPress. Let customers get an instant estimate on your site
+            while you collect qualified leads around the clock.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="https://demo.hubxperts.com/" target="_blank" rel="noopener noreferrer">Free Demo</a>
+            <a class="btn btn--outline" href="https://prodemo.hubxperts.com/" target="_blank" rel="noopener noreferrer">Pro Demo</a>
+          </div>
+          
+        </div>
+        <figure class="media hero__media">
+          <img
+            src="images/MoveMate-Moving-Calculator-UI-Showcase.png" data-zoom
+            width="1200" height="750"
+            alt="MoveMate moving calculator wizard with locations, map and estimated cost">
+        </figure>
+      </div>
+    </section>
+
+    <!-- PROBLEM AND SOLUTION -->
+    <section id="solution" class="section section--alt" aria-labelledby="solution-title">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Problem and solution</p>
+          <h2 id="solution-title">Stop Losing Customers to Slow Quotes</h2>
+          <p>Moving customers compare several companies before they decide, and the first one to respond usually wins. If your website only offers a contact form, you are leaving it to chance.</p>
+          <p>MoveMate gives every visitor an instant, accurate estimate right on your website. They get the answer they want, and you get their details and move requirements, ready for follow-up.</p>
+          <div class="versus">
+            <div class="versus__item versus__item--bad">
+              <h3>Contact form only</h3>
+              <p>Visitors wait for a reply and keep comparing other movers.</p>
+            </div>
+            <div class="versus__item versus__item--good">
+              <h3>With MoveMate</h3>
+              <p>Visitors see an estimate instantly and you receive their move details.</p>
+            </div>
+          </div>
+        </div>
+        <figure class="media">
+          <img loading="lazy" width="1200" height="750"
+            src="images/MoveMate 5-Step Booking Wizard-4.png" data-zoom
+            alt="MoveMate form flow: add user info, select inventory, fill location and floor, submit personal information and see the success message">
+          <figcaption>The customer journey, from first details to a submitted request</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="section" aria-labelledby="features-title">
+      <div class="container">
+        <h2 id="features-title">Everything You Need to Quote Moves Online</h2>
+        <p class="section__intro">From the first address to a saved lead, the free version already covers the full quote journey.</p>
+        <div class="cards cards--3">
+          <article class="card"><h3>Instant Estimates</h3><p>Visitors enter their move details and see a price in seconds.</p></article>
+          <article class="card"><h3>Easy Setup</h3><p>Configure your rates from the WordPress dashboard. No coding required.</p></article>
+          <article class="card"><h3>Lead Capture</h3><p>Every estimate request is saved with the customer's contact details so you never miss an enquiry.</p></article>
+          <article class="card"><h3>Map and Distance</h3><p>Real-time distance calculation with the route shown on an interactive map.</p></article>
+          <article class="card"><h3>Smart Inventory</h3><p>A pre-defined list of household items helps customers describe their move quickly.</p></article>
+          <article class="card"><h3>Date and Time Slots</h3><p>Customers pick their preferred moving date and time.</p></article>
+          <article class="card"><h3>Taxes and Discounts</h3><p>Set up taxes and discounts in the dashboard so estimates match your pricing.</p></article>
+          <article class="card"><h3>Booking Management</h3><p>Review and manage incoming bookings from the MoveMate dashboard.</p></article>
+          <article class="card"><h3>Simple Shortcode</h3><p>Add the calculator to any page in one step with <code>[movemate_form]</code>.</p></article>
+        </div>
+        <div class="shots shots--2">
+          <figure class="media">
+            <img loading="lazy" width="1200" height="750" src="images/screenshot-3.PNG" data-zoom alt="MoveMate dashboard options">
+            <figcaption>Dashboard options</figcaption>
+          </figure>
+          <figure class="media">
+            <img loading="lazy" width="1200" height="750" src="images/screenshot-8.PNG" data-zoom alt="MoveMate professional booking management system">
+            <figcaption>Professional booking management</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="section section--alt" aria-labelledby="how-title">
+      <div class="container">
+        <h2 id="how-title">Up and Running in 3 Steps</h2>
+        <div class="split split--top">
+          <div>
+            <ol class="steps">
+              <li>
+                <h3>Install</h3>
+                <p>Add MoveMate from the WordPress plugin directory and activate it. WooCommerce must be installed and active too.</p>
+              </li>
+              <li>
+                <h3>Configure</h3>
+                <p>Set your pricing and options in the settings panel: inventory, locations and floors, taxes and discounts.</p>
+              </li>
+              <li>
+                <h3>Publish</h3>
+                <p>Place the calculator on any page using the shortcode <code>[movemate_form]</code> and start receiving quote requests.</p>
+              </li>
+            </ol>
+            <p class="note">Requires WordPress 5.8+ and PHP 7.4+.</p>
+          </div>
+          <div class="shots shots--stack">
+            <figure class="media">
+              <img loading="lazy" width="1200" height="750" src="images/screenshot-5.PNG" data-zoom alt="MoveMate easy-to-add inventory selection screen">
+              <figcaption>Inventory selection</figcaption>
+            </figure>
+            <figure class="media">
+              <img loading="lazy" width="1200" height="750" src="images/screenshot-6.PNG" data-zoom alt="MoveMate location and floor management settings">
+              <figcaption>Location and floor settings</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+        <!-- SCREENSHOTS / GALLERY (click an image to open the full-size viewer) -->
+    <section id="screenshots" class="section" aria-labelledby="shots-title">
+      <div class="container">
+        <h2 id="shots-title">Screenshots</h2>
+        <p class="section__intro">Click any screenshot to view it full size.</p>
+        <ul class="gallery">
+          <li>
+            <a href="images/Move Mate 5-Step Booking Wizard-6.png" data-lightbox data-caption="The interactive moving wizard in action">
+              <img loading="lazy" src="images/Move Mate 5-Step Booking Wizard-6.png" width="800" height="500" alt="MoveMate screenshot: The interactive moving wizard in action">
+              <span>The interactive moving wizard in action</span>
+            </a>
+          </li>
+          <li>
+            <a href="images/screenshot-3.PNG" data-lightbox data-caption="MoveMate dashboard options">
+              <img loading="lazy" src="images/screenshot-3.PNG" width="800" height="500" alt="MoveMate screenshot: MoveMate dashboard options">
+              <span>MoveMate dashboard options</span>
+            </a>
+          </li>
+          <li>
+            <a href="images/screenshot-3.PNG" data-lightbox data-caption="Dashboard and license management">
+              <img loading="lazy" src="images/screenshot-3.PNG" width="800" height="500" alt="MoveMate screenshot: Dashboard and license management">
+              <span>Dashboard and license management</span>
+            </a>
+          </li>
+          <li>
+            <a href="images/screenshot-4.PNG" data-lightbox data-caption="Easy-to-add inventory selection screen">
+              <img loading="lazy" src="images/screenshot-4.PNG" width="800" height="500" alt="MoveMate screenshot: Easy-to-add inventory selection screen">
+              <span>Easy-to-add inventory selection screen</span>
+            </a>
+          </li>
+          <li>
+            <a href="images/screenshot-5.PNG" data-lightbox data-caption="Easy-to-edit and update inventory selection screen">
+              <img loading="lazy" src="images/screenshot-5.PNG" width="800" height="500" alt="MoveMate screenshot: Easy-to-edit and update inventory selection screen">
+              <span>Easy-to-edit and update inventory selection screen</span>
+            </a>
+          </li>
+          <li>
+            <a href="images/screenshot-6.PNG" data-lightbox data-caption="Location and floor management settings">
+              <img loading="lazy" src="images/screenshot-6.PNG" width="800" height="500" alt="MoveMate screenshot: Location and floor management settings">
+              <span>Location and floor management settings</span>
+            </a>
+          </li>
+          <li>
+            <a href="images/screenshot-7.PNG" data-lightbox data-caption="Detailed tax and discount configuration">
+              <img loading="lazy" src="images/screenshot-7.PNG" width="800" height="500" alt="MoveMate screenshot: Detailed tax and discount configuration">
+              <span>Detailed tax and discount configuration</span>
+            </a>
+          </li>
+          <li>
+            <a href="images/screenshot-12.PNG" data-lightbox data-caption="Professional booking management system">
+              <img loading="lazy" src="images/screenshot-12.PNG" width="800" height="500" alt="MoveMate screenshot: Professional booking management system">
+              <span>Professional booking management system</span>
+            </a>
+          </li>
+          <li>
+            <a href="images/screenshot-15.PNG" data-lightbox data-caption="Customer form flow: user info, inventory, location and floor, personal details, successful submit">
+              <img loading="lazy" src="images/screenshot-15.PNG" width="800" height="500" alt="MoveMate screenshot: Customer form flow: user info, inventory, location and floor, personal details, successful submit">
+              <span>Customer form flow: user info, inventory, location and floor, personal details, successful submit</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FREE vs PRO -->
+    <section id="compare" class="section section--alt" aria-labelledby="compare-title">
+      <div class="container">
+        <h2 id="compare-title">Choose the Plan That Fits Your Business</h2>
+        <p class="section__intro">Start free. Upgrade to Pro when you need more power and more bookings.</p>
+
+        <div class="table-wrap">
+          <table class="compare">
+            <caption class="sr-only">Feature comparison between MoveMate Free and MoveMate Pro</caption>
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">Free</th>
+                <th scope="col" class="col-pro">Pro</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Step-by-step wizard</th><td><span class="yes" aria-label="Included">&#10003;</span></td><td class="col-pro"><span class="yes" aria-label="Included">&#10003;</span></td></tr>
+              <tr><th scope="row">Interactive map and distance calculation</th><td><span class="yes" aria-label="Included">&#10003;</span></td><td class="col-pro"><span class="yes" aria-label="Included">&#10003;</span></td></tr>
+              <tr><th scope="row">Date and time picker</th><td><span class="yes" aria-label="Included">&#10003;</span></td><td class="col-pro"><span class="yes" aria-label="Included">&#10003;</span></td></tr>
+              <tr><th scope="row">Smart inventory manager (pre-defined items)</th><td><span class="yes" aria-label="Included">&#10003;</span></td><td class="col-pro"><span class="yes" aria-label="Included">&#10003;</span></td></tr>
+              <tr><th scope="row">Lead generation</th><td><span class="yes" aria-label="Included">&#10003;</span></td><td class="col-pro"><span class="yes" aria-label="Included">&#10003;</span></td></tr>
+              <tr><th scope="row">Custom inventory with custom dimensions and weight</th><td><span class="no" aria-label="Not included">&#10007;</span></td><td class="col-pro"><span class="yes" aria-label="Included">&#10003;</span></td></tr>
+              <tr><th scope="row">Vehicle selection with custom pricing</th><td><span class="no" aria-label="Not included">&#10007;</span></td><td class="col-pro"><span class="yes" aria-label="Included">&#10003;</span></td></tr>
+              <tr><th scope="row">Helper and crew management</th><td><span class="no" aria-label="Not included">&#10007;</span></td><td class="col-pro"><span class="yes" aria-label="Included">&#10003;</span></td></tr>
+              <tr><th scope="row">Online payments via WooCommerce (PayPal, Stripe and more)</th><td><span class="no" aria-label="Not included">&#10007;</span></td><td class="col-pro"><span class="yes" aria-label="Included">&#10003;</span></td></tr>
+              <tr><th scope="row">Advanced distance pricing (rates per km or mile)</th><td><span class="no" aria-label="Not included">&#10007;</span></td><td class="col-pro"><span class="yes" aria-label="Included">&#10003;</span></td></tr>
+              <tr><th scope="row">Custom emails (PDF or HTML summaries)</th><td><span class="no" aria-label="Not included">&#10007;</span></td><td class="col-pro"><span class="yes" aria-label="Included">&#10003;</span></td></tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Get it</th>
+                <td><a class="btn btn--outline btn--sm" href="https://wordpress.org/plugins/movemate-moving-calculator/" target="_blank" rel="noopener noreferrer">Download Free</a></td>
+                <td class="col-pro"><a class="btn btn--primary btn--sm" href="https://wa.me/923313499695?text=Hi%2C%20I%20want%20to%20buy%20MoveMate%20Pro." target="_blank" rel="noopener noreferrer">Get Pro</a></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="btn-row btn-row--center">
+          <a class="btn btn--outline" href="https://demo.hubxperts.com/" target="_blank" rel="noopener noreferrer">Try the Free Demo</a>
+          <a class="btn btn--primary" href="https://prodemo.hubxperts.com/" target="_blank" rel="noopener noreferrer">Try the Pro Demo</a>
+        </div>
+
+        <figure class="media media--wide">
+          <img loading="lazy" width="1200" height="750" src="images/screenshot-10.PNG" data-zoom alt="MoveMate dashboard and license management">
+          <figcaption>Auto Map Calculation Marking</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="section" aria-labelledby="pricing-title">
+      <div class="container">
+        <h2 id="pricing-title">Simple, Transparent Pricing</h2>
+        <p class="section__intro">Start with Free. Pick up Pro from the store, or message us on WhatsApp.</p>
+        <div class="plans">
+          <article class="plan">
+            <h3>Free</h3>
+            <p class="plan__price">$0</p>
+            <p class="plan__for">For small businesses getting started with online quotes.</p>
+            <ul class="ticks">
+              <li>Step-by-step wizard</li>
+              <li>Map and distance calculation</li>
+              <li>Date and time picker</li>
+              <li>Smart inventory manager</li>
+              <li>Lead generation</li>
+            </ul>
+            <a class="btn btn--outline" href="https://wordpress.org/plugins/movemate-moving-calculator/" target="_blank" rel="noopener noreferrer">Download Free</a>
+          </article>
+          <article class="plan plan--pro">
+            <span class="plan__badge">Pro</span>
+            <h3>MoveMate Pro</h3>
+            <p class="plan__price plan__price--text">See current price in the store</p>
+            <p class="plan__for">For growing moving companies that want more power and more bookings.</p>
+            <ul class="ticks">
+              <li>Everything in Free</li>
+              <li>Custom inventory with custom dimensions</li>
+              <li>Vehicle selection with custom pricing</li>
+              <li>Helper and crew management</li>
+              <li>WooCommerce payments (PayPal, Stripe and more)</li>
+              <li>Advanced distance pricing per km or mile</li>
+              <li>Custom PDF or HTML emails</li>
+            </ul>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="https://wa.me/923313499695?text=Hi%2C%20I%20want%20to%20buy%20MoveMate%20Pro." target="_blank" rel="noopener noreferrer">Buy Pro Now</a>
+              <a class="btn btn--wa" href="#" data-wa><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Buy on WhatsApp</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS (honest placeholder until real reviews exist) -->
+    <section id="reviews" class="section section--alt" aria-labelledby="reviews-title">
+      <div class="container container--narrow reviews">
+        <img src="https://ps.w.org/movemate-moving-calculator/assets/icon-256x256.png?rev=3583673" loading="lazy" width="96" height="96" alt="MoveMate plugin icon">
+        <h2 id="reviews-title">Trusted by Moving Companies</h2>
+        <p>MoveMate is available on WordPress.org. Try it free and see how it works for your business.</p>
+        <div class="btn-row btn-row--center">
+          <a class="btn btn--outline" href="https://wordpress.org/support/plugin/movemate-moving-calculator/reviews/" target="_blank" rel="noopener noreferrer">See Reviews on WordPress.org</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT THE AUTHOR -->
+    <section id="author" class="section" aria-labelledby="author-title">
+      <div class="container container--narrow">
+        <div class="author">
+          <!-- To show your photo, replace the initials below with: <img class="author__photo" src="images/author.jpg" width="120" height="120" alt="Mehmood Baig Mughal"> -->
+          <div class="author__photo" aria-hidden="true">
+          </div>
+          <div>
+            <p class="eyebrow">About the author</p>
+            <h2 id="author-title">Mehmood Baig Mughal</h2>
+            <p>Mehmood is a front-end and full-stack developer. He builds custom WordPress themes and plugins, WooCommerce stores and Flutter mobile apps, and turns Figma and PSD designs into responsive websites. He works with clients on Fiverr and Upwork, and teaches full-stack web development in Urdu and Hindi on his YouTube channel, <a href="https://www.youtube.com/@CodeWithMehmood" target="_blank" rel="noopener noreferrer">Code With Mehmood</a>.</p>
+            <ul class="social" aria-label="Author profiles">
+              <li><a href="https://www.facebook.com/people/Code-With-Mehmood/61594910691431/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a></li>
+        <li><a href="https://pk.linkedin.com/in/mbmugal" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a></li>
+        <li><a href="https://www.youtube.com/@CodeWithMehmood" target="_blank"><i class="fa-brands fa-youtube"></i></a></li>
+        <li><a href="https://profiles.wordpress.org/mehmoodbaig/" target="_blank"><i class="fa-brands fa-wordpress"></i></a></li>
+        <li><a href="https://wa.me/923313499695?text=Hi%2C%20I%20want%20to%20buy%20MoveMate%20Pro." target="_blank"><i class="fa-brands fa-whatsapp"></i></a></li>
+        <li><a href="https://www.upwork.com/freelancers/~018b47721e4bd5bd12" target="_blank"><i class="fa-brands fa-upwork"></i></a></li>
+        <li><a href="https://www.fiverr.com/mehmoodbaig" target="_blank"><img src="images/fiverr-ite.svg" alt=""></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section section--alt" aria-labelledby="faq-title">
+      <div class="container container--narrow">
+        <h2 id="faq-title">Frequently Asked Questions</h2>
+
+        <details>
+          <summary>Is MoveMate really free?</summary>
+          <p>Yes. The free version is available on WordPress.org at no cost. Pro adds custom inventory, vehicle selection, helper management, WooCommerce payments, advanced distance pricing and custom emails.</p>
+        </details>
+        <details>
+          <summary>Do I need coding skills?</summary>
+          <p>No. Install the plugin, set your rates and add the shortcode <code>[movemate_form]</code> to a page.</p>
+        </details>
+        <details>
+          <summary>Does MoveMate need WooCommerce?</summary>
+          <p>Yes. Since version 1.0.2 WooCommerce is required, and prices follow your WooCommerce currency settings.</p>
+        </details>
+        <details>
+          <summary>Will it work with my theme?</summary>
+          <p>MoveMate is added with a shortcode, so you can place it on any page. Try the <a href="https://demo.hubxperts.com/" target="_blank" rel="noopener noreferrer">free demo</a> or the free version first to see it with your theme.</p>
+        </details>
+        <details>
+          <summary>Can I upgrade from Free to Pro later?</summary>
+          <p>Yes. You can buy Pro from the <a href="https://hubxperts.com/product/movemate-moving-calculator-pro/" target="_blank" rel="noopener noreferrer">Pro store</a> or directly on WhatsApp whenever you are ready.</p>
+        </details>
+        <details>
+          <summary>How do I get support?</summary>
+          <p>Free users can use the <a href="https://wordpress.org/support/plugin/movemate-moving-calculator/" target="_blank" rel="noopener noreferrer">WordPress.org support forum</a>. For Pro questions, <a href="#" data-wa>message us on WhatsApp</a>.</p>
+        </details>
+        <details>
+          <summary>What happens when my Pro license expires?</summary>
+          <p>License and renewal terms are listed on the Pro product page. If you are unsure, <a href="#" data-wa>ask us on WhatsApp</a> before buying.</p>
+        </details>
+        <details>
+          <summary>Can I get a refund?</summary>
+          <p>Refund terms are listed on the Pro product page. <a href="#" data-wa>Message us on WhatsApp</a> if you have questions before buying.</p>
+        </details>
+        <details>
+          <summary>Which external services does MoveMate use?</summary>
+          <p>Address search uses the Photon API by Komoot, and route distance and maps use Leaflet Routing Machine with Mapbox. These services are needed for the map and distance-based pricing to work.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- FINAL CALL TO ACTION -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="container">
+        <h2 id="cta-title">Ready to Quote Moves Faster?</h2>
+        <p>Start with the free version today, or unlock the full power of MoveMate Pro.</p>
+        <div class="btn-row btn-row--center">
+          <a class="btn btn--dark" href="https://wordpress.org/plugins/movemate-moving-calculator/" target="_blank" rel="noopener noreferrer">Download Free</a>
+          <a class="btn btn--light" href="https://wa.me/923313499695?text=Hi%2C%20I%20want%20to%20buy%20MoveMate%20Pro." target="_blank" rel="noopener noreferrer">Get MoveMate Pro</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <p>MoveMate, the moving calculator for WordPress.</p>
+        <p>&copy; 2027 <a href="https://profiles.wordpress.org/mehmoodbaig/" target="_blank" rel="noopener noreferrer">Mehmood Baig Mughal</a>. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCREENSHOT VIEWER -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+    <button id="lb-close" class="lightbox__close" type="button" aria-label="Close viewer">&times;</button>
+    <button id="lb-prev" class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous screenshot">&#8249;</button>
+    <figure class="lightbox__fig">
+      <img id="lb-img" alt="">
+      <figcaption id="lb-cap"></figcaption>
+    </figure>
+    <button id="lb-next" class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next screenshot">&#8250;</button>
+  </div>
+
+  <!-- FLOATING AI CHAT -->
+  <button id="chat-toggle" class="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel">
+    <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
+    <span>Ask AI</span>
+  </button>
+
+  <section id="chat-panel" class="chat" aria-label="MoveMate assistant" hidden>
+    <div class="chat__head">
+      <strong>MoveMate Assistant</strong>
+      <button id="chat-close" class="chat__close" type="button" aria-label="Close chat">&times;</button>
+    </div>
+    <div class="chat__wa">
+      <p>Buy Pro directly on WhatsApp<br><small>+92 331 3499695</small></p>
+      <div class="chat__wa-btns">
+        <a class="btn btn--wa btn--sm" href="#" data-wa><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Message</a>
+        <a class="btn btn--outline btn--sm" href="#" data-tel><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> Call</a>
+      </div>
+    </div>
+    <div id="chat-log" class="chat__log" role="log" aria-live="polite"></div>
+    <div id="chat-chips" class="chat__chips"></div>
+    <form id="chat-form" class="chat__form" autocomplete="off">
+      <label class="sr-only" for="chat-input">Your question</label>
+      <input id="chat-input" type="text" placeholder="Ask about features, Pro, setup..." maxlength="300" required>
+      <button type="submit" class="btn btn--primary btn--sm">Send</button>
+    </form>
+  </section>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
