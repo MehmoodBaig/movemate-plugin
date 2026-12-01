@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # When you attach a custom domain later, replace this URL with it
-Sitemap: https://mehmoodbaig.github.io/movemate-plugin/sitemap.xml
+Sitemap: https://movemate-plugin.mehmoodbaig.workers.dev/sitemap.xml
